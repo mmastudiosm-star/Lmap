@@ -1,4 +1,90 @@
-    attribution: '© OpenStreetMap contributors'
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lmaps</title>
+<link rel="stylesheet"
+href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"/>
+<style>
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  font-family: Tahoma, sans-serif;
+  background: #10131c;
+  color: white;
+}
+header {
+  height: 65px;
+  background: #191e2b;
+  display: flex;
+  align-items: center;
+  padding: 0 18px;
+  gap: 12px;
+}
+.logo {
+  font-size: 25px;
+  font-weight: bold;
+  color: #a78bfa;
+}
+.search {
+  display: flex;
+  padding: 12px;
+  background: #252c3b;
+  gap: 8px;
+}
+
+input {
+  flex: 1;
+  padding: 13px;
+  border: none;
+  border-radius: 9px;
+  background: #343c4e;
+  color: white;
+  outline: none;
+}
+button {
+  background: #8b5cf6;
+  color: white;
+  border: none;
+  padding: 12px 18px;
+  border-radius: 9px;
+  cursor: pointer;
+}
+#map {
+  height: calc(100dvh - 125px);
+  width: 100%;
+}
+.info {
+  padding: 10px;
+  text-align: center;
+  color: #aab2c5;
+  font-size: 12px;
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="logo">Lmaps</div>
+  <span>Explore the world 🌍</span>
+</header>
+<div class="search">
+  <input id="place" placeholder="Search a place...">
+  <button onclick="searchPlace()">Search</button>
+  <button onclick="myLocation()">📍</button>
+</div>
+<div id="map"></div>
+<div class="info">Lmaps v1.0 • Powered by OpenStreetMap</div>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script>
+const map = L.map('map').setView([48.85, 2.35], 6);
+L.tileLayer(
+  'https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',
+  {
+    maxZoom: 19,
+attribution: '© OpenStreetMap contributors'
   }
 ).addTo(map);
 let marker;
