@@ -1,0 +1,55 @@
+    attribution: '© OpenStreetMap contributors'
+  }
+).addTo(map);
+let marker;
+function addMarker(lat, lon, name) {
+  if (marker) map.removeLayer(marker);
+  marker = L.marker([lat, lon])
+    .addTo(map)
+    .bindPopup(name)
+    .openPopup();
+  map.setView([lat, lon], 14);
+}
+async function searchPlace() {
+  const query = document.getElementById('place').value.trim();
+  if (!query) return;
+  try {
+    const response = await fetch(
+      'https://nominatim.openstreetmap.org/search?format=json&q='
+      + encodeURIComponent(query)
+    );
+    const data = await response.json();
+    if (data.length === 0) {
+      alert('Place not found!');
+      return;
+    }
+    addMarker(
+      Number(data[0].lat),
+      Number(data[0].lon),
+      data[0].display_name
+    );
+  } catch {
+    alert('Search failed. Check your internet connection.');
+  }
+}
+function myLocation() {
+  navigator.geolocation.getCurrentPosition(
+    position => {
+      addMarker(
+        position.coords.latitude,
+        position.coords.longitude,
+        'Your location'
+      );
+    },
+    () => alert('Location permission denied.')
+  );
+}
+document.getElementById('place').addEventListener(
+  'keydown',
+  e => {
+    if (e.key === 'Enter') searchPlace();
+  }
+);
+</script>
+</body>
+</html>
